@@ -110,16 +110,17 @@
 
       d.addEventListener("pointerdown", (e)=>{
         e.preventDefault();
-        if (gameState !== "PLAY") return;
         if (e.pointerType === "mouse") {
+          if (gameState !== "PLAY") return;
           if (e.button === 0) openCell(cell.i);
           else if (e.button === 2) toggleFlag(cell.i);
-        } else if (e.button === 0) onCellAction(cell.i);
+        } else if (e.button === 0) {
+          onCellAction(cell.i);
+        }
       }, {passive:false});
 
       d.addEventListener("contextmenu", (e)=>{
         e.preventDefault();
-
       });
 
       cell.el = d;
@@ -129,7 +130,7 @@
 
   function setMode(m){
     mode = m;
-    btnMode.textContent = `MODE: ${mode}`;
+    btnMode.textContent = `MODE: ${mode === "FLAG" ? "참치캔 표시" : "열기"}`;
     if (mode === "FLAG") {
       btnMode.classList.remove("primary");
       btnMode.classList.add("danger");
@@ -146,7 +147,7 @@
 
   function updateHUD(){
     const t = fmtTime(timeSec());
-    hudEl.textContent = `TIME ${t} · OPEN ${openedSafe}/${totalSafe} · FLAG ${flagCount}/${TUNA_COUNT}`;
+    hudEl.textContent = `TIME ${t} · OPEN ${openedSafe}/${totalSafe} · 참치캔 ${flagCount}/${TUNA_COUNT}`;
   }
 
   function tick(){
@@ -161,11 +162,15 @@
   }
   function setCellFlag(cell){
     cell.el.className = "cell flag";
-    cell.el.innerHTML = "";
-    const img = document.createElement("img");
-    img.src = ASSET_FISH; img.alt = "참치캔 표시"; img.draggable = false;
-    img.style.width = "80%"; img.style.height = "80%"; img.style.objectFit = "contain";
-    cell.el.appendChild(img);
+    cell.el.textContent = "";
+    const im = document.createElement("img");
+    im.src = ASSET_FISH;
+    im.alt = "참치캔 표시";
+    im.style.width = "80%";
+    im.style.height = "80%";
+    im.style.objectFit = "contain";
+    im.draggable = false;
+    cell.el.appendChild(im);
   }
   function setCellOpenBlank(cell){
     cell.el.className = "cell blank";
@@ -273,8 +278,8 @@
 
   function calcScore(success){
     const t = Math.floor(timeSec());
-    const base = success ? 100000 : 15000;
-    const score = base - t * (success ? 900 : 400) + openedSafe * 8;
+    const base = success ? 4500 : 0;
+    const score = success ? base - t * 5 : openedSafe * 8;
     return Math.max(0, Math.floor(score));
   }
 
