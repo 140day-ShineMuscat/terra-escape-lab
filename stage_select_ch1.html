@@ -140,7 +140,7 @@ html,body{
       <p>장애물을 제거하고 길을 만들어라</p>
     </div>
 
-    <div class="stage lock" data-stage="4">
+    <div class="stage open" data-stage="4">
       <h2>Stage 4 · 굴뚝 탈출</h2>
       <p>굴뚝 내부를 올라 집 밖으로 탈출하라</p>
     </div>
@@ -167,8 +167,8 @@ function goBrief(stageNum){
   const map = {
     "1": "stage1_mission.html",
     "2": "stage2_mission.html",
-    "3": "stage3_mission.html"
-    // "4": "stage4_mission.html",
+    "3": "stage3_mission.html",
+    "4": "stage4.html",
   };
   const url = map[String(stageNum)];
   if (url) location.href = url;
