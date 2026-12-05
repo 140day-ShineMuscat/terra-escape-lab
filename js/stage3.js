@@ -1,6 +1,6 @@
 (() => {
   const canvas=document.getElementById('game'), ctx=canvas.getContext('2d'), hud=document.getElementById('hud'), modal=document.getElementById('modal');
-  const W=360,H=640, paddle={x:180,y:560,w:100,h:12}, balls=[];
+  const W=360,H=640, paddle={x:180,y:560,w:100,h:12}; let balls=[];
   const luca=new Image(); luca.src='assets/luca_paddle.png';
   const background=new Image(); background.src='assets/stage3_back.png';
   let bricks=[], items=[], lives, score, state, last=0, elapsed=0, pointer=null;
