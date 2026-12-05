@@ -110,13 +110,16 @@
 
       d.addEventListener("pointerdown", (e)=>{
         e.preventDefault();
-        onCellAction(cell.i);
+        if (gameState !== "PLAY") return;
+        if (e.pointerType === "mouse") {
+          if (e.button === 0) openCell(cell.i);
+          else if (e.button === 2) toggleFlag(cell.i);
+        } else if (e.button === 0) onCellAction(cell.i);
       }, {passive:false});
 
       d.addEventListener("contextmenu", (e)=>{
         e.preventDefault();
-        if (gameState !== "PLAY") return;
-        toggleFlag(cell.i);
+
       });
 
       cell.el = d;
@@ -158,7 +161,11 @@
   }
   function setCellFlag(cell){
     cell.el.className = "cell flag";
-    cell.el.textContent = "🚩";
+    cell.el.innerHTML = "";
+    const img = document.createElement("img");
+    img.src = ASSET_FISH; img.alt = "참치캔 표시"; img.draggable = false;
+    img.style.width = "80%"; img.style.height = "80%"; img.style.objectFit = "contain";
+    cell.el.appendChild(img);
   }
   function setCellOpenBlank(cell){
     cell.el.className = "cell blank";
