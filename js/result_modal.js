@@ -71,7 +71,7 @@
 
     document.getElementById("btnSaveRank").onclick = () => {
       const name = inputEl.value;
-      const res = window.TELRank.saveRank({
+      const res = window.TELRank.save({
         name,
         stageId,
         score,
