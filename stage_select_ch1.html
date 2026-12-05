@@ -135,7 +135,7 @@ html,body{
       <p>지뢰(감시)를 피해 숨겨진 참치캔을 찾아라</p>
     </div>
 
-    <div class="stage lock" data-stage="3">
+    <div class="stage open" data-stage="3">
       <h2>Stage 3 · 벽돌 실험</h2>
       <p>장애물을 제거하고 길을 만들어라</p>
     </div>
@@ -166,8 +166,8 @@ function goBrief(stageNum){
   // ✅ 스테이지별 브리핑 페이지 연결
   const map = {
     "1": "stage1_mission.html",
-    "2": "stage2_mission.html"
-    // "3": "stage3_mission.html",
+    "2": "stage2_mission.html",
+    "3": "stage3_mission.html"
     // "4": "stage4_mission.html",
   };
   const url = map[String(stageNum)];
